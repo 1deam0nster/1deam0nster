@@ -1,0 +1,17 @@
+[Unit]
+Description=OV5640 MJPEG streaming server (Python + ffmpeg)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+Environment=PYTHONUNBUFFERED=1
+WorkingDirectory=/workspace
+ExecStart=/usr/bin/env python3 /workspace/stream_ov5640.py --device /dev/video0 --width 1280 --height 720 --fps 15 --input-format mjpeg --host 0.0.0.0 --port 8080
+Restart=on-failure
+RestartSec=2
+User=pi
+Group=pi
+
+[Install]
+WantedBy=multi-user.target
